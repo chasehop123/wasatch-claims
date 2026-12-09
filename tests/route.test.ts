@@ -73,4 +73,15 @@ describe("edges of the rules", () => {
   it("an unopened return at 121 days is denied", () => {
     expect(suggestRoute({ ...base, reason: "unopened_return", deliveredOn: null, invoicedOn: "2026-08-10" }).route).toBe("deny");
   });
+
+  it("R-201 fix: crushed retail box on a safety item goes to the lead, not a packaging credit", () => {
+    const r = suggestRoute({ ...base, reason: "retail_box_crushed", cartonDamaged: false, deliveredOn: "2026-12-04",
+      product: { ...base.product, safetyRated: "yes" } });
+    expect(r.route).toBe("needs_lead");
+  });
+  it("R-207 fix: seasonal item with no season end on file goes to the lead", () => {
+    const r = suggestRoute({ ...base, reason: "unopened_return", deliveredOn: null, invoicedOn: "2026-08-31",
+      product: { isSeasonal: true, seasonEnd: null, safetyRated: "no" } });
+    expect(r.route).toBe("needs_lead");
+  });
 });
