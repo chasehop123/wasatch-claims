@@ -79,6 +79,14 @@ export function suggestRoute(c: RouteInput): RouteResult {
     }
 
     if (c.reason === "retail_box_crushed") {
+      // Fix after held-out case R-201: a safety item in a crushed box may have taken a hit.
+      if (c.product.safetyRated !== "no") {
+        return result(
+          "needs_lead",
+          null,
+          "Safety item (or safety rating unknown) with a crushed retail box: it may have taken a hit, so it can't just be repackaged and resold. Lead decides.",
+        );
+      }
       return result(
         "packaging_credit",
         value * PACKAGING_CREDIT,
@@ -113,6 +121,10 @@ export function suggestRoute(c: RouteInput): RouteResult {
     const age = daysBetween(c.invoicedOn, c.reportedOn);
     if (age > RETURN_WINDOW_DAYS) {
       return result("deny", null, `Invoiced ${age} days ago, past the ${RETURN_WINDOW_DAYS}-day return window.`);
+    }
+    // Fix after held-out case R-207: seasonal with no season-end date on file can't be checked.
+    if (c.product.isSeasonal && !c.product.seasonEnd) {
+      return result("needs_lead", null, "Seasonal item, but no season-end date is on file, so we can't tell if the season has closed. Lead checks.");
     }
     if (c.product.isSeasonal && c.product.seasonEnd && c.reportedOn > c.product.seasonEnd) {
       return result("deny", null, `Seasonal item and the season closed on ${c.product.seasonEnd}, so it can't come back.`, [
