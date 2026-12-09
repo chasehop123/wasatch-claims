@@ -17,3 +17,5 @@
 - A product whose safety rating nobody has confirmed goes to "needs lead." Revisit if: Wasatch publishes a list of safety-rated products.
 - We show approved credits to finance; we don't post them. Revisit if: Priya names a system to export to.
 - Product prices in the demo are made up except where Sam gave totals (R-106 $1,846, R-111 $620).
+- Safety items (helmets, harnesses, stoves) with a crushed retail box go to the lead, not a packaging credit. Added after held-out case R-201. Revisit if: Sam says undamaged-looking items can be repackaged.
+- Seasonal items with no season-end date on file go to the lead. Added after held-out case R-207. Revisit if: Wasatch publishes season-end dates for every seasonal item.
