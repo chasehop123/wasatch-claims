@@ -1,4 +1,5 @@
 # Wasatch Provisions Dealer Claims
+Live: https://wasatch-claims.vercel.app
 
 A claims tracker for Sam's support team. Dealers file damage and return claims, reps route them using the handbook rules, account managers approve credits over $500, and finance sees what was approved. The database itself refuses a second credit on the same order line.
 
@@ -65,4 +66,4 @@ Tools: `whoami`, `list_claims`, `get_claim`, `create_credit`, `approve_credit`. 
 npm install
 npm test
 ```
-37 tests: the handbook routes for all 12 of Sam's cases, and the database refusing each rule break (run against the real migration in PGlite).
+43 tests: the handbook routes for all 12 of Sam's cases, and the database refusing each rule break (run against the real migration in PGlite).
